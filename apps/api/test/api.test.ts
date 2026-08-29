@@ -149,6 +149,23 @@ describe('auth', () => {
     expect((await call('/accounts', { token: 'garbage' })).status).toBe(401);
   });
 
+  it('guards every mounted route group, collection paths included', async () => {
+    // Hono mounts a child's '/' at the parent path itself, so these are the
+    // paths a wildcard middleware is easiest to get wrong.
+    const guarded = [
+      '/accounts',
+      '/transactions',
+      '/transactions/uncategorized/count',
+      '/budget/summary',
+      '/goals',
+      '/insights',
+      '/plaid/items',
+    ];
+    for (const path of guarded) {
+      expect({ path, status: (await call(path)).status }).toEqual({ path, status: 401 });
+    }
+  });
+
   it('revokes a token on logout', async () => {
     const { token } = await signUp();
     expect((await call('/auth/me', { token })).status).toBe(200);

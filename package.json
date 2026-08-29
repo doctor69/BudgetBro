@@ -12,6 +12,8 @@
     "api:test": "npm run test --workspace @budgetbro/api",
     "api:deploy": "npm run deploy --workspace @budgetbro/api",
     "mobile:start": "npm run start --workspace @budgetbro/mobile",
-    "test": "npm run test --workspace @budgetbro/api"
+    "test": "npm run test --workspace @budgetbro/api && npm run test --workspace @budgetbro/mobile",
+    "typecheck": "npm run typecheck --workspace @budgetbro/api && npm run typecheck --workspace @budgetbro/mobile",
+    "mobile:test": "npm run test --workspace @budgetbro/mobile"
   }
 }
