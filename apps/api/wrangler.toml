@@ -1,0 +1,33 @@
+name = "budgetbro-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-05"
+compatibility_flags = ["nodejs_compat"]
+
+# --- Bindings -----------------------------------------------------------
+# Create the D1 database once with:
+#   npx wrangler d1 create budgetbro
+# then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "budgetbro"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Create the KV namespace once with:
+#   npx wrangler kv namespace create SESSIONS
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# --- Scheduled jobs -----------------------------------------------------
+# 08:00 UTC daily  -> pull new transactions from Plaid and categorize them.
+# 09:00 UTC Monday -> generate the weekly AI insight for each user.
+[triggers]
+crons = ["0 8 * * *", "0 9 * * 1"]
+
+# --- Non-secret vars ----------------------------------------------------
+# Secrets (PLAID_CLIENT_ID, PLAID_SECRET, GEMINI_API_KEY, JWT_SECRET,
+# ENCRYPTION_KEY) are set with `wrangler secret put <NAME>`, never here.
+[vars]
+PLAID_ENV = "production"
+GEMINI_MODEL = "gemini-2.0-flash-lite"
