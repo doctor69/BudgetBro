@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "BudgetBro",
+    "slug": "budgetbro",
+    "version": "0.1.0",
+    "scheme": "budgetbro",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.budgetbro.app" },
+    "android": {
+      "package": "com.budgetbro.app",
+      "edgeToEdgeEnabled": true
+    },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "extra": {
+      "apiUrl": "http://localhost:8787"
+    }
+  }
+}

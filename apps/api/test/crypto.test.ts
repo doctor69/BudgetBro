@@ -26,6 +26,14 @@ describe('password hashing', () => {
     expect(await verifyPassword('x', 'pbkdf2$notanumber$aaaa$bbbb')).toBe(false);
   });
 
+  it('matches the shared known-answer vector', async () => {
+    // apps/mobile/test/crypto.test.ts asserts this exact value against its
+    // @noble/hashes implementation. If one side changes, logins break.
+    expect(await deriveClientVerifier('hunter2', 'user@example.com')).toBe(
+      'WGBOTi4hNKDqaxeDxeG7mo2Ek/h5sL05QppF8mMEDTM=',
+    );
+  });
+
   it('derives a stable client verifier per email', async () => {
     const a = await deriveClientVerifier('hunter2', 'User@Example.com');
     const b = await deriveClientVerifier('hunter2', 'user@example.com');
